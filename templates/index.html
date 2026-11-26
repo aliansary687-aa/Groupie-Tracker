@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie Tracker - Live Music</title>
+    <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+    <div class="main-container">
+        <header class="app-header">
+            <h1>GROUPIE<br>TRACKER</h1>
+
+            <form action="/" method="GET" class="search-form">
+                <div class="search-box">
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{.Query}}"
+                        list="search-suggestions"
+                        placeholder="Search artists, members, locations, years..."
+                        class="search-input"
+                        autocomplete="off"
+                    >
+                    {{if .Query}}
+                    <a href="/" class="search-clear" title="Clear search">✕</a>
+                    {{end}}
+                    <button type="submit" class="search-btn" aria-label="Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <datalist id="search-suggestions">
+                    {{range .Suggestions}}
+                    <option value="{{.Value}}">{{.Type}}</option>
+                    {{end}}
+                </datalist>
+
+                {{if .Query}}
+                <p class="search-status">
+                    <strong>{{.TotalResults}}</strong> result(s) for "<strong>{{.Query}}</strong>"
+                </p>
+                {{end}}
+            </form>
+        </header>
+
+        {{if .Artists}}
+        <main class="artists-grid">
+            {{range .Artists}}
+            <a href="/artist?id={{.Id}}" class="artist-card-link">
+                <div class="artist-card">
+                    <div class="image-wrapper">
+                        <img src="{{.Image}}" alt="{{.Name}}">
+                    </div>
+                    <div class="artist-footer">
+                        <div class="artist-meta-top">
+                            <span class="artist-id">#{{printf "%02d" .Id}}</span>
+                            <span class="est-year">Est. {{.CreationDate}}</span>
+                        </div>
+                        <h2>{{.Name}}</h2>
+                        <p class="members-count">• {{len .Members}} members</p>
+                    </div>
+                </div>
+            </a>
+            {{end}}
+        </main>
+
+        {{if gt .TotalPages 1}}
+        <nav class="pagination" aria-label="Artists pages">
+            {{if .HasPrev}}
+            <a href="{{.PrevURL}}" class="page-btn">← Prev</a>
+            {{else}}
+            <span class="page-btn disabled">← Prev</span>
+            {{end}}
+
+            {{range .Pages}}
+            <a href="{{.URL}}" class="page-btn {{if .Active}}active{{end}}">{{.Number}}</a>
+            {{end}}
+
+            {{if .HasNext}}
+            <a href="{{.NextURL}}" class="page-btn">Next →</a>
+            {{else}}
+            <span class="page-btn disabled">Next →</span>
+            {{end}}
+        </nav>
+        {{end}}
+
+        {{else}}
+        <main class="empty-state">
+            <div class="status-card">
+                <h2>No Artists Found</h2>
+                <p>No matches found for "<strong>{{.Query}}</strong>".</p>
+                <a href="/" class="status-btn">Show All Artists</a>
+            </div>
+        </main>
+        {{end}}
+    </div>
+</body>
+</html>

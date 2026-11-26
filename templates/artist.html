@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.ArtistInfo.Name}} - Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+    <header>
+        <a href="/" class="back-btn">← Back to Home</a>
+        <h1>{{.ArtistInfo.Name}}</h1>
+    </header>
+
+    <main class="container">
+        <div class="detail-hero">
+            <img src="{{.ArtistInfo.Image}}" alt="{{.ArtistInfo.Name}}">
+            <div class="detail-meta">
+                <p><strong>Creation Date:</strong> {{.ArtistInfo.CreationDate}}</p>
+                <p><strong>First Album:</strong> {{.ArtistInfo.FirstAlbum}}</p>
+                <div class="members-section">
+                    <strong>Band Members:</strong>
+                    <ul>
+                        {{range .ArtistInfo.Members}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="relations-section">
+            <h2>Concert Locations &amp; Dates</h2>
+            <div class="relations-grid">
+                {{range $loc, $dates := .RelationInfo.DatesLocations}}
+                <div class="relation-card">
+                    <h3>{{$loc}}</h3>
+                    <ul>
+                        {{range $dates}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,465 @@
+html {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #0c0c0c;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container,
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.app-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.sub-title {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: #a3a3a3;
+    font-weight: 600;
+}
+
+.app-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0.5rem 0;
+    letter-spacing: -1px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0.5rem 0 2rem 0;
+    text-align: center;
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.75rem;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+    background-color: #121212;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 0.3rem 0.35rem 0.3rem 1rem;
+    gap: 0.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box:hover {
+    border-color: #383838;
+}
+
+.search-box:focus-within {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.95rem;
+    padding: 0.55rem 0;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #737373;
+}
+
+.search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.search-clear:hover {
+    background-color: #262626;
+    color: #ffffff;
+}
+
+.search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #262626;
+    background-color: #1a1a1a;
+    color: #d4af37;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #d4af37;
+    border-color: #d4af37;
+    color: #0c0c0c;
+}
+
+.search-status {
+    margin: 0.85rem 0 0 0;
+    font-size: 0.88rem;
+    color: #a3a3a3;
+}
+
+.search-status strong {
+    color: #d4af37;
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.artist-card-link {
+    text-decoration: none;
+    display: block;
+}
+
+.artist-card {
+    background-color: #121212;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.artist-card:hover {
+    transform: translateY(-5px);
+    border-color: #383838;
+}
+
+.image-wrapper {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #1a1a1a;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.artist-footer {
+    padding: 1.25rem;
+}
+
+.artist-meta-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #737373;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.artist-footer h2 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.members-count {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #a3a3a3;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    background-color: #121212;
+    border: 1px solid #262626;
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.page-btn:hover:not(.disabled):not(.active) {
+    color: #ffffff;
+    border-color: #d4af37;
+    background-color: #161616;
+}
+
+.page-btn.active {
+    background-color: #d4af37;
+    border-color: #d4af37;
+    color: #0c0c0c;
+    font-weight: 700;
+}
+
+.page-btn.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0 3rem;
+}
+
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.status-card {
+    background-color: #121212;
+    border: 1px solid #1f1f1f;
+    border-top: 2px solid #d4af37;
+    border-radius: 12px;
+    padding: 2.75rem 2rem;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.error-code {
+    display: block;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #d4af37;
+    margin-bottom: 0.75rem;
+}
+
+.status-card h1,
+.status-card h2 {
+    margin: 0 0 0.65rem 0;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+.status-card p {
+    margin: 0 0 1.75rem 0;
+    color: #a3a3a3;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.status-card strong {
+    color: #d4af37;
+}
+
+.status-btn {
+    display: inline-block;
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    background-color: #161616;
+    transition: all 0.2s;
+}
+
+.status-btn:hover {
+    color: #ffffff;
+    border-color: #d4af37;
+}
+
+.back-btn {
+    display: inline-block;
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    margin-left: 1.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    background-color: #161616;
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    color: #ffffff;
+    border-color: #d4af37;
+}
+
+.detail-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: #121212;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.detail-hero img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.detail-meta {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-meta p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #e2e8f0;
+}
+
+.detail-meta strong {
+    color: #d4af37;
+}
+
+.members-section {
+    margin-top: 1.5rem;
+    background-color: #1a1a1a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #262626;
+}
+
+.members-section ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.members-section li {
+    background-color: #262626;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.relations-section {
+    margin-top: 3rem;
+}
+
+.relations-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    text-align: center;
+    border-bottom: 2px solid #262626;
+    padding-bottom: 1rem;
+}
+
+.relations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.relation-card {
+    background-color: #121212;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.relation-card:hover {
+    transform: translateY(-4px);
+    border-color: #383838;
+}
+
+.relation-card h3 {
+    margin: 0 0 1rem 0;
+    color: #d4af37;
+    font-size: 1.2rem;
+    text-transform: capitalize;
+}
+
+.relation-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.relation-card li {
+    padding: 0.4rem 0;
+    color: #a3a3a3;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.relation-card li:last-child {
+    border-bottom: none;
+}
