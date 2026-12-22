@@ -42,6 +42,27 @@ func TestHomePage(t *testing.T) {
 	}
 }
 
+// Link previews (LinkedIn, Slack, X) read these; without them they fall back to
+// the first artist image on the page.
+func TestHomePageSocialPreview(t *testing.T) {
+	requireData(t)
+
+	body := get("/").Body.String()
+	for _, want := range []string{
+		`property="og:title"`,
+		`property="og:description"`,
+		`property="og:url" content="https://groupie-tracker-mu.vercel.app/"`,
+		`property="og:image" content="https://groupie-tracker-mu.vercel.app/static/preview.png"`,
+		`property="og:type" content="website"`,
+		`name="twitter:card" content="summary_large_image"`,
+		`name="twitter:image" content="https://groupie-tracker-mu.vercel.app/static/preview.png"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("home page is missing %s", want)
+		}
+	}
+}
+
 func TestHomePageSearchAndPagination(t *testing.T) {
 	requireData(t)
 
