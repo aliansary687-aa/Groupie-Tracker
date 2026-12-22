@@ -33,16 +33,22 @@ A server-side rendered web application built entirely with the **Go standard lib
 
 ```text
 groupie-tracker/
-├── static/
-│   └── style.css          # Dark theme styling, CSS Grid layouts, search bar, pagination, and error views
-├── templates/
-│   ├── index.html         # Artist directory, search bar with datalist autocomplete, and pagination
-│   ├── artist.html        # Artist profile, band members, and formatted concert schedule
-│   └── error.html         # Reusable custom HTTP error page
-├── api.go                 # Data models, concurrent API fetching, ID joining, RAM cache
-├── handlers.go            # HTTP handlers, pagination logic, buffered rendering, error responder
-├── search.go              # In-memory search engine, suggestion deduplication, location formatter
-├── main.go                # Server setup, timeouts, routing, static file server
+├── api/
+│   └── index.go           # Vercel serverless entrypoint (package handler, exports Handler)
+├── app/
+│   ├── api.go             # Data models, concurrent API fetching, ID joining, RAM cache
+│   ├── handlers.go        # HTTP handlers, pagination logic, buffered rendering, error responder
+│   ├── router.go          # Shared routes, lazy one-time loading, site handler
+│   ├── search.go          # In-memory search engine, suggestion deduplication, location formatter
+│   ├── assets.go          # go:embed of templates/ and static/, so the binary is self-contained
+│   ├── static/
+│   │   └── style.css      # Dark theme styling, CSS Grid layouts, search bar, pagination, and error views
+│   └── templates/
+│       ├── index.html     # Artist directory, search bar with datalist autocomplete, and pagination
+│       ├── artist.html    # Artist profile, band members, and formatted concert schedule
+│       └── error.html     # Reusable custom HTTP error page
+├── main.go                # Local server: timeouts, PORT-aware listen address
+├── vercel.json            # Vercel routing: every request goes to the api/index function
 ├── go.mod                 # Go module definition
 └── README.md              # Project documentation
 ```
@@ -72,6 +78,21 @@ groupie-tracker/
    ```text
    [http://127.0.0.1:8080](http://127.0.0.1:8080)
    ```
+
+---
+
+## Deploy on Vercel
+
+The same code runs as a Vercel serverless function. `api/index.go` exports `Handler` for the Go runtime and reuses `app` exactly as the local server does; `vercel.json` sends every path to that function.
+
+```bash
+vercel deploy --prod
+```
+
+Two details make that work:
+
+- **Templates and static files are embedded** with `//go:embed` (`app/assets.go`). A serverless function has no reliable copy of the project directory next to the binary, so the assets ship inside it instead of being read from disk.
+- **Data loads lazily, once per instance.** `app.Load()` uses `sync.Once`, so a cold start pays for the four API calls only when the first request arrives, and every later request reads the in-memory cache.
 
 ---
 

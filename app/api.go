@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"encoding/json"
@@ -62,10 +62,14 @@ type Application struct {
 	ArtistsMap  map[int]Data
 	Suggestions []Suggestion
 	Tmpl        *template.Template
+	Router      http.Handler
 }
 
 const baseURL = "https://groupietrackers.01edu.ai/api/"
 
+// initData parses the embedded templates and loads the four upstream endpoints
+// concurrently. It runs once per process, on the first request (see Load), so a
+// cold start pays for the data only when someone actually asks for a page.
 func initData() (*Application, error) {
 	var (
 		artists                []Artist
@@ -76,7 +80,7 @@ func initData() (*Application, error) {
 		err1, err2, err3, err4 error
 	)
 
-	tmpl, err := template.ParseGlob("templates/*.html")
+	tmpl, err := template.ParseFS(assets, "templates/*.html")
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse templates: %w", err)
 	}
@@ -134,12 +138,15 @@ func initData() (*Application, error) {
 		}
 	}
 
-	return &Application{
+	application := &Application{
 		Artists:     artists,
 		ArtistsMap:  artistsById,
 		Suggestions: buildSuggestions(artists, artistsById),
 		Tmpl:        tmpl,
-	}, nil
+	}
+	application.Router = newRouter(application)
+
+	return application, nil
 }
 
 func fetchData(url string, target any) error {
